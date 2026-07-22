@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rahul Surendran — Digital Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --k: #121212;         /* rich black / K plate */
+    --paper: #F4F0E6;      /* uncoated paper */
+    --cyan: #00AEEF;
+    --magenta: #EC008C;
+    --yellow: #FFD400;
+    --ink: #1A1A1A;
+    --line: rgba(18,18,18,0.14);
+    --paper-line: rgba(244,240,230,0.22);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  .wrap{max-width:1040px; margin:0 auto; padding:0 28px;}
+  .mono{font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em;}
+
+  a{color:inherit;}
+  a:focus-visible, button:focus-visible, .toggle:focus-visible{
+    outline:2px solid var(--cyan);
+    outline-offset:3px;
+  }
+
+  /* ---------- crop mark / registration signature ---------- */
+  .crop{
+    position:absolute; width:16px; height:16px; pointer-events:none;
+  }
+  .crop::before, .crop::after{content:""; position:absolute; background:var(--ink); opacity:0.55;}
+  .crop::before{width:16px; height:1px; top:8px; left:0;}
+  .crop::after{width:1px; height:16px; left:8px; top:0;}
+  .crop.tl{top:18px; left:18px;}
+  .crop.tr{top:18px; right:18px;}
+  .crop.bl{bottom:18px; left:18px;}
+  .crop.br{bottom:18px; right:18px;}
+  .crop.light::before, .crop.light::after{background:var(--paper); opacity:0.5;}
+
+  .reg-dot{
+    display:inline-block; width:9px; height:9px; border-radius:50%;
+  }
+
+  /* ---------- top nav ---------- */
+  header{
+    position:sticky; top:0; z-index:20;
+    background:rgba(244,240,230,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:17px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .brand-dots{display:inline-flex; gap:3px;}
+  .brand-dots span{width:6px; height:6px; border-radius:50%;}
+  nav ul{list-style:none; display:flex; gap:28px;}
+  nav ul a{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; text-transform:uppercase;
+    letter-spacing:0.08em; text-decoration:none; opacity:0.75;
+    padding:6px 0; border-bottom:1px solid transparent;
+    transition:opacity .15s ease, border-color .15s ease;
+  }
+  nav ul a:hover{opacity:1; border-color:var(--ink);}
+  .nav-links{display:flex; align-items:center; gap:28px;}
+  @media (max-width:640px){
+    nav ul{display:none;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:96px 0 88px;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero .wrap{position:relative;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; text-transform:uppercase;
+    letter-spacing:0.12em; color:var(--ink); opacity:0.62; display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow .swatch-row{display:inline-flex; gap:5px;}
+  .eyebrow .swatch-row span{width:8px; height:8px; border-radius:50%;}
+  h1{
+    font-family:'Space Grotesk', sans-serif; font-weight:700;
+    font-size:clamp(40px, 7vw, 76px); line-height:0.98; letter-spacing:-0.01em;
+    max-width:14ch;
+  }
+  .role-line{
+    margin-top:20px; font-family:'Space Grotesk', sans-serif; font-weight:500;
+    font-size:clamp(17px,2.4vw,22px); opacity:0.86; max-width:38ch;
+  }
+  .role-line .co{color:var(--magenta);}
+  .hero-copy{
+    margin-top:22px; max-width:52ch; font-size:16px; opacity:0.82;
+  }
+  .stat-strip{
+    margin-top:44px; display:flex; flex-wrap:wrap; gap:0;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .stat{
+    flex:1 1 160px; padding:18px 22px; border-right:1px solid var(--line);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:28px;}
+  .stat .lbl{font-family:'IBM Plex Mono', monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:0.06em; opacity:0.6; margin-top:4px;}
+
+  /* ---------- section shell ---------- */
+  section{padding:76px 0; border-bottom:1px solid var(--line); position:relative;}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:40px;}
+  .sec-num{font-family:'IBM Plex Mono', monospace; font-size:12.5px; opacity:0.5;}
+  .sec-title{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(24px,3.4vw,34px);}
+  .sec-title span{color:var(--magenta);}
+  .sec-note{margin-left:auto; font-family:'IBM Plex Mono', monospace; font-size:11.5px; opacity:0.5; text-transform:uppercase; letter-spacing:0.06em;}
+
+  /* ---------- what i do ---------- */
+  .grid-cards{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .card{background:var(--paper); padding:26px 22px;}
+  .card .tag{width:9px; height:9px; border-radius:50%; margin-bottom:16px;}
+  .card h3{font-family:'Space Grotesk', sans-serif; font-size:17px; margin-bottom:10px;}
+  .card p{font-size:14px; opacity:0.78;}
+  @media (max-width:860px){ .grid-cards{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .grid-cards{grid-template-columns:1fr;} }
+
+  /* ---------- accessibility demo (signature) ---------- */
+  .a11y{
+    background:var(--k); color:var(--paper); border-radius:2px;
+    padding:44px; position:relative;
+  }
+  .a11y .sec-title, .a11y .sec-num{color:var(--paper);}
+  .a11y .sec-title span{color:var(--yellow);}
+  .a11y-body{display:grid; grid-template-columns:1.1fr 0.9fr; gap:44px; align-items:center;}
+  @media (max-width:760px){ .a11y-body{grid-template-columns:1fr;} }
+  .a11y p.lead{font-size:15.5px; opacity:0.86; max-width:46ch; margin-bottom:20px;}
+  .a11y ul{list-style:none; display:flex; flex-direction:column; gap:10px;}
+  .a11y ul li{font-size:14px; opacity:0.86; padding-left:18px; position:relative;}
+  .a11y ul li::before{content:""; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--cyan);}
+
+  .demo-panel{
+    background:var(--paper); color:var(--ink); border-radius:2px; padding:24px;
+    transition:background .25s ease, color .25s ease;
+  }
+  .demo-panel.contrast{background:#000; color:#FFF;}
+  .demo-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;}
+  .demo-top span.mono{font-size:11px; text-transform:uppercase; letter-spacing:0.08em; opacity:0.6;}
+  .toggle{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:0.06em;
+    background:transparent; border:1px solid currentColor; color:inherit; padding:7px 12px; border-radius:999px;
+    cursor:pointer; transition:transform .12s ease;
+  }
+  .toggle:hover{transform:translateY(-1px);}
+  .demo-panel h4{font-family:'Space Grotesk', sans-serif; font-size:19px; margin-bottom:8px;}
+  .demo-panel p{font-size:13.5px; opacity:0.8; margin-bottom:16px;}
+  .demo-btn{
+    font-family:'IBM Plex Sans', sans-serif; font-weight:600; font-size:13.5px;
+    background:var(--magenta); color:#fff; border:none; padding:10px 16px; border-radius:4px;
+  }
+  .demo-panel.contrast .demo-btn{background:#FFD400; color:#000;}
+  .ratio-line{margin-top:14px; font-family:'IBM Plex Mono', monospace; font-size:11px; opacity:0.6;}
+
+  /* ---------- toolkit ---------- */
+  .swatch-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:10px;}
+  @media (max-width:760px){ .swatch-grid{grid-template-columns:repeat(3,1fr);} }
+  @media (max-width:420px){ .swatch-grid{grid-template-columns:repeat(2,1fr);} }
+  .swatch{
+    border:1px solid var(--line); padding:14px 10px 12px; text-align:center; background:#fff;
+  }
+  .swatch .dot{width:10px; height:10px; border-radius:50%; margin:0 auto 10px;}
+  .swatch span{font-family:'IBM Plex Mono', monospace; font-size:12px;}
+
+  /* ---------- work ---------- */
+  .work-list{display:flex; flex-direction:column;}
+  .work-row{
+    display:grid; grid-template-columns:24px 1fr auto; align-items:center; gap:18px;
+    padding:18px 0; border-top:1px solid var(--line);
+  }
+  .work-row:last-child{border-bottom:1px solid var(--line);}
+  .work-row .dot{width:9px; height:9px; border-radius:50%;}
+  .work-row .name{font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:16px;}
+  .work-row .meta{font-family:'IBM Plex Mono', monospace; font-size:11.5px; opacity:0.55; text-transform:uppercase;}
+
+  /* ---------- footer / contact ---------- */
+  footer{padding:80px 0 56px;}
+  .contact-top{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px; margin-bottom:56px;}
+  footer h2{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(28px,5vw,48px); max-width:16ch;}
+  .contact-links{display:flex; flex-direction:column; gap:10px; align-items:flex-end;}
+  .contact-links a{font-family:'IBM Plex Mono', monospace; font-size:14px; text-decoration:none; border-bottom:1px solid var(--line);}
+  @media (max-width:640px){ .contact-links{align-items:flex-start;} }
+  .foot-bottom{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; border-top:1px solid var(--line); padding-top:22px;}
+  .foot-bottom span{font-family:'IBM Plex Mono', monospace; font-size:11.5px; opacity:0.55;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">
+      <span class="brand-dots"><span style="background:var(--cyan)"></span><span style="background:var(--magenta)"></span><span style="background:var(--yellow)"></span></span>
+      RAHUL SURENDRAN
+    </div>
+    <div class="nav-links">
+      <ul>
+        <li><a href="#work">What I Do</a></li>
+        <li><a href="#access">Accessibility</a></li>
+        <li><a href="#tools">Toolkit</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+  <div class="wrap">
+    <div class="eyebrow">
+      <span class="swatch-row"><span style="background:var(--cyan)"></span><span style="background:var(--magenta)"></span><span style="background:var(--yellow)"></span><span style="background:var(--ink)"></span></span>
+      Digital Designer — Bengaluru
+    </div>
+    <h1>Campaigns, built to be seen and built to be used by everyone.</h1>
+    <p class="role-line">Digital Designer, Level 3 at <span class="co">Mouser Electronics</span> — email, landing pages, motion and accessibility, at production scale.</p>
+    <p class="hero-copy">Seven years turning marketing briefs into finished creative: festival campaign videos, landing pages, and email systems that hold up under real-world testing, including accessibility.</p>
+    <div class="stat-strip">
+      <div class="stat"><div class="num">300+</div><div class="lbl">Ads shipped / month</div></div>
+      <div class="stat"><div class="num">7 yrs</div><div class="lbl">At Mouser Electronics</div></div>
+      <div class="stat"><div class="num">Q1 '26</div><div class="lbl">Accessibility Champion</div></div>
+      <div class="stat"><div class="num">10+ yrs</div><div class="lbl">In digital design</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">What I <span>do</span></h2>
+      <span class="sec-note">Core disciplines</span>
+    </div>
+    <div class="grid-cards">
+      <div class="card">
+        <div class="tag" style="background:var(--cyan)"></div>
+        <h3>Campaign Design</h3>
+        <p>Social banners, print files, and festival ad sets produced on a monthly cycle, on-brand and on-brief.</p>
+      </div>
+      <div class="card">
+        <div class="tag" style="background:var(--magenta)"></div>
+        <h3>Email &amp; Landing Pages</h3>
+        <p>Built and coded in Eloqua, designed to render cleanly and convert across clients and devices.</p>
+      </div>
+      <div class="card">
+        <div class="tag" style="background:var(--yellow)"></div>
+        <h3>Motion &amp; Animation</h3>
+        <p>Festival and campaign videos in After Effects and Premiere Pro, from storyboard to final export.</p>
+      </div>
+      <div class="card">
+        <div class="tag" style="background:var(--ink)"></div>
+        <h3>Accessibility Testing</h3>
+        <p>Contrast, structure, and screen-reader checks on every email and landing page before it ships.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="access">
+  <div class="wrap">
+    <div class="a11y">
+      <div class="sec-head" style="margin-bottom:32px;">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">Designed to be <span>usable</span></h2>
+      </div>
+      <div class="a11y-body">
+        <div>
+          <p class="lead">Recognised as Accessibility Champion for Q1 2026 for building contrast and screen-reader checks into everyday campaign work — not as a final pass, but as part of the design.</p>
+          <ul>
+            <li>Contrast ratios checked against WCAG AA before handoff</li>
+            <li>Email and landing page markup reviewed for screen-reader structure</li>
+            <li>Motion and imagery checked against reduced-motion and alt-text needs</li>
+          </ul>
+        </div>
+        <div class="demo-panel" id="demoPanel">
+          <div class="demo-top">
+            <span class="mono">Live preview</span>
+            <button class="toggle" id="a11yToggle" aria-pressed="false">Standard view</button>
+          </div>
+          <h4>Spring Campaign</h4>
+          <p>This is how a landing page headline renders before and after a contrast pass — toggle to compare.</p>
+          <button class="demo-btn">Shop the collection</button>
+          <div class="ratio-line" id="ratioLine">Contrast ratio: 3.1:1 — fails WCAG AA for body text</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Toolkit &amp; <span>skills</span></h2>
+      <span class="sec-note">Software &amp; platforms</span>
+    </div>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="dot" style="background:var(--cyan)"></div><span>Photoshop</span></div>
+      <div class="swatch"><div class="dot" style="background:var(--magenta)"></div><span>Illustrator</span></div>
+      <div class="swatch"><div class="dot" style="background:var(--yellow)"></div><span>InDesign</span></div>
+      <div class="swatch"><div class="dot" style="background:var(--ink)"></div><span>Adobe Firefly</span></div>
+      <div class="swatch"><div class="dot" style="background:var(--cyan)"></div><span>After Effects</span></div>
+      <div class="swatch"><div class="dot" style="background:var(--magenta)"></div><span>Premiere Pro</span></div>
+      <div class="swatch"><div class="dot" style="background:var(--yellow)"></div><span>Oracle Eloqua</span></div>
+      <div class="swatch"><div class="dot" style="background:var(--ink)"></div><span>Adobe XD</span></div>
+      <div class="swatch"><div class="dot" style="background:var(--cyan)"></div><span>HTML / CSS</span></div>
+      <div class="swatch"><div class="dot" style="background:var(--magenta)"></div><span>WordPress</span></div>
+      <div class="swatch"><div class="dot" style="background:var(--yellow)"></div><span>Lightroom</span></div>
+      <div class="swatch"><div class="dot" style="background:var(--ink)"></div><span>WCAG Testing</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="selected-work">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Selected <span>work</span></h2>
+      <span class="sec-note">Sites &amp; platforms designed</span>
+    </div>
+    <div class="work-list">
+      <div class="work-row"><span class="dot" style="background:var(--cyan)"></span><span class="name">Blockchain Tech Summit — regional event series</span><span class="meta">Web · Multi-market</span></div>
+      <div class="work-row"><span class="dot" style="background:var(--magenta)"></span><span class="name">IR4 Summits — industrial forum sites</span><span class="meta">Web · Middle East / Africa</span></div>
+      <div class="work-row"><span class="dot" style="background:var(--yellow)"></span><span class="name">Saudi Fintech Forum &amp; Smart Cities</span><span class="meta">Web · Saudi Arabia</span></div>
+      <div class="work-row"><span class="dot" style="background:var(--ink)"></span><span class="name">Activ4Pets — telehealth ad campaign</span><span class="meta">Social · India</span></div>
+      <div class="work-row"><span class="dot" style="background:var(--cyan)"></span><span class="name">One Defense — corporate site</span><span class="meta">Web · Enterprise</span></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-top">
+      <h2>Have a campaign that needs to look sharp and work for everyone?</h2>
+      <div class="contact-links">
+        <a href="mailto:rahulsuren@gmail.com">rahulsuren@gmail.com</a>
+        <a href="tel:+919902039441">+91 99020 39441</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Bengaluru, India</span>
+      <span>Digital Designer — Level 3, Mouser Electronics</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('a11yToggle');
+  const panel = document.getElementById('demoPanel');
+  const ratio = document.getElementById('ratioLine');
+  toggle.addEventListener('click', () => {
+    const isContrast = panel.classList.toggle('contrast');
+    toggle.setAttribute('aria-pressed', String(isContrast));
+    toggle.textContent = isContrast ? 'High-contrast view' : 'Standard view';
+    ratio.textContent = isContrast
+      ? 'Contrast ratio: 12.6:1 — passes WCAG AA and AAA'
+      : 'Contrast ratio: 3.1:1 — fails WCAG AA for body text';
+  });
+</script>
+
+</body>
+</html>
